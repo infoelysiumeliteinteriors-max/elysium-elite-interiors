@@ -1,0 +1,53 @@
+:root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        overscroll-behavior-y: none;
+      }
+      /* Prevent iOS zoom on form elements */
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .select-focus-pulse {
+      animation: fieldHighlight 1.8s ease-in-out;
+    }
+    @keyframes fieldHighlight {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(184, 165, 138, 0);
+        border-color: #E9E4DB;
+      }
+      30%, 70% {
+        box-shadow: 0 0 0 4px rgba(184, 165, 138, 0.4);
+        border-color: #B8A58A;
+      }
+    }
+    .clamp-hero {
+      font-size: clamp(2rem, 5.5vw, 4.5rem);
+      line-height: 1.08;
+    }
+    .clamp-section-title {
+      font-size: clamp(1.75rem, 3.8vw, 3rem);
+      line-height: 1.15;
+    }
